@@ -1,3 +1,3 @@
-##Step 1
-
-##Step 2
+```
+$ npm install react-native-background-geolocation
+```
