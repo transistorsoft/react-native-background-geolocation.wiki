@@ -1,1 +1,3 @@
 Welcome to the react-native-background-geolocation wiki!
+
+-[Installation](/wiki/Installation)
