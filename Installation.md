@@ -8,6 +8,6 @@
 
 1. Add the following Cocoa framework dependencies to your target's `Link Binary With Libraries` build phase:
   * `libsqlite3.dylib`
-
+  * ![](https://www.dropbox.com/s/mysihinrr6c6390/react-native-background-geolocation-install-5.png?dl=1)
 1. Click on the `RCTMapboxGL` project. Under the `Build Settings` tab, search for `header_search_path`. Make sure `$(SRCROOT)/../../React` and `$(SRCROOT)/../react-native/React` are added and set to `recursive`. ![](https://cldup.com/81zUEHaKoX.png)
 1. You can now `require('react-native-mapbox-gl')` and build.
