@@ -18,7 +18,9 @@
 
 1. Select the root of your project.  Select **Capabilities** tab.  Enable **Background Modes** and enable the modes `Location updates` (optionally enable `Audio and AirPlay` when running in debug mode:  the plugin emits sounds during life-cycle events when running on a device).![](https://www.dropbox.com/s/rn045iboqs7pe12/react-native-background-geolocation-install-7.png?dl=1)
 
-1. **Framework Search Paths**.  I would hope this step wouldn't be necessary, but I don't see another way around it.  In order to for you app to find `TSLocationManager.framework`, it seems you have to tell Xcode where to find the framework.  Go to **Build Settings** and search for **"framework search path"**.  Add the following item to it:  `$(PROJECT_DIR)/react-native-background-geolocation/RNBackgroundGeolocation`
+1. **Framework Search Paths**.  I would hope this step wouldn't be necessary, but I don't see another way around it.  In order to for you app to find `TSLocationManager.framework`, it seems you have to tell Xcode where to find the framework.  Go to **Build Settings** and search for **"framework search path"**.  Add the following item to it (select **recursive**):  
+
+`$(PROJECT_DIR)/../node_modules/react-native-background-geolocation`
 ![](https://dl.dropboxusercontent.com/u/2319755/react-native-background-geolocation-demo/install-step-header-search-paths.png)
 
 
