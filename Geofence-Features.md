@@ -1,6 +1,6 @@
 The plugin includes native **geofencing** features.  You may add, remove and query the list of monitored geofences from the native plugin.  The native plugin will persist monitored geofences and re-initiate them when the app boots or the device is restarted.
 
-You can demo these features right now using the [SampleApp](https://github.com/christocracy/cordova-background-geolocation-SampleApp).
+You can demo these features right now using the [SampleApp](https://github.com/transistorsoft/rn-background-geolocation-demo).
 
 ![Geofence Features](https://www.dropbox.com/s/609iibr6ofzoq7p/Screenshot%202015-06-06%2017.05.33.png?dl=1)
 
@@ -39,16 +39,10 @@ Listen to geofence transition events using the method `#onGeofence`.  You may se
         notifyOnEntry: true
     });
     
-    bgGeo.onGeofence(function(geofence, taskId) {
-        try {
-            console.log("- A Geofence transition occurred");
-            console.log("  identifier: ", geofence.identifier);
-            console.log("  action: ", geofence.action);
-        } catch(e) {
-            console.error("An error occurred in my code!", e);
-        }
-        // Be sure to call #finish!!
-        bgGeo.finish(taskId);
+    bgGeo.onGeofence(function(geofence) {
+      console.log("- A Geofence transition occurred");
+      console.log("  identifier: ", geofence.identifier);
+      console.log("  action: ", geofence.action);      
     });
 ```
 
