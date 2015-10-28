@@ -20,7 +20,7 @@
 
 1. **Framework Search Paths**.  I would hope this step wouldn't be necessary, but I don't see another way around it.  In order to for you app to find `TSLocationManager.framework`, it seems you have to tell Xcode where to find the framework.  Go to **Build Settings** and search for **"framework search path"**.  Add the following item to it (select **recursive**):  
 
-`$(PROJECT_DIR)/../node_modules/react-native-background-geolocation` **[recursive][v]**
+`$(PROJECT_DIR)/../node_modules/react-native-background-geolocation` **[recursive]**
 
 ![](https://dl.dropboxusercontent.com/u/2319755/react-native-background-geolocation-demo/install-step-header-search-paths.png)
 
