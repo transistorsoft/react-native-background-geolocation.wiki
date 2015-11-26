@@ -59,7 +59,6 @@ The location-data schema POSTed to your server takes the following form:
         },
         "timestamp": [ISO-8601 UTC], // eg:  "2015-05-05T04:31:54Z"
         "is_moving": [Boolean]       // <-- The motion-state when location was recorded.
-    },
-    "device_id": [Device UUID]       // eg:  "39dbac67e2c9d80"
+    }
 }
 ```
