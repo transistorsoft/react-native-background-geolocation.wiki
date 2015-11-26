@@ -23,7 +23,7 @@ bgGeo.configure(function(location, taskId) {
         "heading":   [Float],
         "altitude":  [Float]
     },
-    "activity": {                // <-- Android Only
+    "activity": {                
         "type": [still|on_foot|walking|running|in_vehicle|on_bicycle],
         "confidence": [0-100%]
     },
@@ -49,7 +49,7 @@ The location-data schema POSTed to your server takes the following form:
             "heading":    [Float],
             "altitude":   [Float]
         },
-        "activity": {                // <-- Android Only
+        "activity": {                
             "type": [still|on_foot|walking|running|in_vehicle|on_bicycle],
             "confidence": [0-100%]
         },
