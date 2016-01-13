@@ -11,7 +11,7 @@
 1. Add another item to `Link Binary With Libraries`, but click `Add Other...`.  Navigate to `node_modules/react-native-background-geolocation/RNBackgroundGeolocation`.  Add `TSLocationManager.framework`. ![](https://www.dropbox.com/s/momp8ghaotc3x8l/react-native-background-geolocation-install-4.png?dl=1)
 
 1. Add the following Cocoa framework dependencies to your target's `Link Binary With Libraries` build phase:
-  * `libsqlite3.dylib`
+  * `libsqlite3.tbd`
   * ![](https://www.dropbox.com/s/mysihinrr6c6390/react-native-background-geolocation-install-5.png?dl=1)
 
 1. Edit `Info.plist`.  Add a new key `NSLocationAlwaysUsageDescription`.  The value here will be presented to the user when the app first requests location updates in background (eg: `App requires background location tracking`).![](https://www.dropbox.com/s/1hlneo42ybok0rc/react-native-background-geolocation-install-6.png?dl=1)
