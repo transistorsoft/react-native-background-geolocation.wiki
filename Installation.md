@@ -18,7 +18,4 @@
 
 1. Select the root of your project.  Select **Capabilities** tab.  Enable **Background Modes** and enable the modes `Location updates` (optionally enable `Audio and AirPlay` when running in debug mode:  the plugin emits sounds during life-cycle events when running on a device).![](https://www.dropbox.com/s/rn045iboqs7pe12/react-native-background-geolocation-install-7.png?dl=1)
 
-![](https://dl.dropboxusercontent.com/u/2319755/react-native-background-geolocation-demo/install-step-header-search-paths.png)
-
-
 1. You can now `require('react-native-background-geolocation')` and build.
