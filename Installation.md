@@ -8,6 +8,7 @@
 
 1. Select your project in the `Project navigator`. Click `Build Phases` then `Link Binary With Libraries`. Add `node_modules/react-native-mapbox-gl/RCTMapboxGL/libRNBackgroundGeolocation.a` ![](https://www.dropbox.com/s/her9t33sencaca1/react-native-background-geolocation-install-3.png?dl=1)
 
+1. Select your project in the `Project navigator`. Click `General` tab then add `node_modules/react-native-mapbox-gl/ios/Mapbox.framework` to `Embedded Binaries`. :collision: **Important, make sure you're adding it to general -> `Embedded Binaries` :collision:** ![](https://www.dropbox.com/s/momp8ghaotc3x8l/react-native-background-geolocation-install-4.png?dl=1)
 1. Add another item to `Link Binary With Libraries`, but click `Add Other...`.  Navigate to `node_modules/react-native-background-geolocation/RNBackgroundGeolocation`.  Add `TSLocationManager.framework`. ![](https://www.dropbox.com/s/momp8ghaotc3x8l/react-native-background-geolocation-install-4.png?dl=1)
 
 1. Add the following Cocoa framework dependencies to your target's `Link Binary With Libraries` build phase:
