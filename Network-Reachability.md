@@ -17,8 +17,8 @@ react-native-background-geolocation uses the [Reachability](https://github.com/t
 You can observe these messages by changing connection-status on your iOS device (with your app running in background with aggressive-monitoring engaged (ie: `changePace(true)` or `preventSuspend: true`)
 
 - Toggle **Airplane Mode**
-- Toggle **WiFi**
 - Toggle **Cellular Data**
+- Toggle **WiFi**
 
 ```
 ╔═════════════════════════════════════════════════
