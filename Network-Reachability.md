@@ -16,25 +16,21 @@ react-native-background-geolocation uses the [Reachability](https://github.com/t
 ### Example log messages.
 You can observe these messages by changing connection-status on your iOS device (with your app running in background with aggressive-monitoring engaged (ie: `changePace(true)` or `preventSuspend: true`)
 
-- Toggle **Airplane Mode**
-- Toggle **Cellular Data**
-- Toggle **WiFi**
-
+Toggle **Airplane Mode**
 ```
 ╔═════════════════════════════════════════════════
 ║TSLocationManager ► Network: No Connection
 ╠═════════════════════════════════════════════════
 ╟─ Flags: -- -------
-.
-.
-.
+```
+Toggle **Cellular Data**
+```
 ╔═════════════════════════════════════════════════
 ║TSLocationManager ► Network: Cellular
 ╠═════════════════════════════════════════════════
 ╟─ Flags: WR -t-----
-.
-.
-.
+```
+Toggle **WiFi**
 ╔═════════════════════════════════════════════════
 ║TSLocationManager ► Network: WiFi
 ╠═════════════════════════════════════════════════
