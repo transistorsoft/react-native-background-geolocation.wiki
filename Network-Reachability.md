@@ -31,11 +31,9 @@ Toggle **Cellular Data**
 ╟─ Flags: WR -t-----
 ```
 Toggle **WiFi**
+```
 ╔═════════════════════════════════════════════════
 ║TSLocationManager ► Network: WiFi
 ╠═════════════════════════════════════════════════
 ╟─ Flags: -R -------
-.
-.
-.
 ```
