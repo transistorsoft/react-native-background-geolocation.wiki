@@ -1,6 +1,7 @@
 Welcome to the react-native-background-geolocation wiki!
 
 - [Installation](wiki/Installation)
+- [Philosophy of Operation](wiki/Philosophy-of-Operation)
 - [Help](wiki/Help)
 - [Location Data Schema](wiki/Location-Data-Schema)
 - [Error Codes](wiki/Error-Codes)
