@@ -69,7 +69,7 @@ bgGeo.on('heartbeat', function(params) {
 
 When iOS detects a transition out of the "stationary geofence", the plugin will change state from **stationary -> moving**.  The following image shows the device exiting the stationary geofence, where location-services are engaged and aggressive tracking is initiated:
 
-![](https://www.dropbox.com/s/tfto2p8vz0dnyks/Screenshot%202017-01-07%2017.26.52.png?dl=1)
+![](https://dl.dropboxusercontent/s/tfto2p8vz0dnyks/Screenshot%202017-01-07%2017.26.52.png?dl=1)
 
 Once in the **moving** state, location-services are **on** and the plugin will begin recording a location each `distanceFilter` meters.  In the **moving** state, iOS has awakened your app in the background and will remain awake for as long as plugin *remains* in the **moving** state.
 
