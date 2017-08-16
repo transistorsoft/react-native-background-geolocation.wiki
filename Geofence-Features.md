@@ -28,7 +28,7 @@ Transitioning **out of** the geofence will generate an event.
 
 Listen to geofence transition events using the method `#onGeofence`.  You may set up any number of `#onGeofence` event-listeners throughout your code -- they will all be executed.
 
-![Add Geofence](https://www.dropbox.com/s/9qif3rvznwkbphd/Screenshot%202015-06-06%2017.12.41.png?dl=1)
+![Add Geofence](https://dl.dropboxusercontent.com/s/9qif3rvznwkbphd/Screenshot%202015-06-06%2017.12.41.png?dl=1)
 
 ```
     bgGeo.addGeofence({
@@ -39,10 +39,21 @@ Listen to geofence transition events using the method `#onGeofence`.  You may se
         notifyOnEntry: true
     });
     
-    bgGeo.onGeofence(function(geofence) {
-      console.log("- A Geofence transition occurred");
-      console.log("  identifier: ", geofence.identifier);
-      console.log("  action: ", geofence.action);      
+    bgGeo.onGeofence(function(geofence, taskId) {
+        try {
+            var identifier = geofence.identifier;
+            var action     = geofence.action;
+            var location   = geofence.location;
+
+            console.log("- A Geofence transition occurred");
+            console.log("  identifier: ", identifier);
+            console.log("  action: ", action);
+            console.log("  location: ", JSON.stringify(location));
+        } catch(e) {
+            console.error("An error occurred in my code!", e);
+        }
+        // Be sure to call #finish!!
+        bgGeo.finish(taskId);
     });
 ```
 
