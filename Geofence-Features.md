@@ -2,25 +2,25 @@ The plugin includes native **geofencing** features.  You may add, remove and que
 
 You can demo these features right now using the [SampleApp](https://github.com/transistorsoft/rn-background-geolocation-demo).
 
-![Geofence Features](https://www.dropbox.com/s/609iibr6ofzoq7p/Screenshot%202015-06-06%2017.05.33.png?dl=1)
+![Geofence Features](https://dl.dropboxusercontent.com/s/609iibr6ofzoq7p/Screenshot%202015-06-06%2017.05.33.png?dl=1)
 
 A monitored geofence **will remain active** until you explicity remove it via `bgGeo.removeGeofence(identifier)`.
 
 #### Geofence Model
 
-#####`@param {String} identifier`
+##### `@param {String} identifier`
 
 A unique `String` to identify your Geofence, eg: "Home", "Office".
 
-#####`@param {Integer} radius`
+##### `@param {Integer} radius`
 
 The radius of the circular geofence.  A radius of >100 meters works best.
 
-#####`@param {Boolean} notifyOnEntry`
+##### `@param {Boolean} notifyOnEntry`
 
 Transitioning **into** the geofence will generate an event.
 
-#####`@param {Boolean} notifyOnExit`
+##### `@param {Boolean} notifyOnExit`
 
 Transitioning **out of** the geofence will generate an event.
 
