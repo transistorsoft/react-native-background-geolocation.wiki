@@ -2,7 +2,7 @@
 1. `npm install react-native-background-geolocation --save`
 
 1. In the XCode's `Project navigator`, right click on project's name ➜ `Add Files to <...>` 
-![](https://www.dropboxusercontent.com/s/nmih1sc9hgygpvu/react-native-background-geolocation-install-1.png?dl=1)
+![](https://dl.dropboxusercontent.com/s/nmih1sc9hgygpvu/react-native-background-geolocation-install-1.png?dl=1)
 
 1. Add `node_modules/react-native-background-geolocation/RNBackgroundGeolocation.xcodeproj` ![](https://www.dropbox.com/s/5rscl79kbrctouq/react-native-background-geolocation-install-2.png?dl=1)
 
