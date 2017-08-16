@@ -30,7 +30,7 @@ Listen to geofence transition events using the method `#onGeofence`.  You may se
 
 ![Add Geofence](https://dl.dropboxusercontent.com/s/9qif3rvznwkbphd/Screenshot%202015-06-06%2017.12.41.png?dl=1)
 
-```
+```javascript
     bgGeo.addGeofence({
         identifier: "Home",
         radius: 200,
@@ -61,7 +61,7 @@ Listen to geofence transition events using the method `#onGeofence`.  You may se
 
 The native plugin will continue to monitor geofences and fire transition-events until you explicity tell the plugin to remove a geofence via `#removeGeofence(identifier)`.
 
-```
+```javascript
     bgGeo.removeGeofence("Home");
 
 ```
@@ -70,7 +70,7 @@ The native plugin will continue to monitor geofences and fire transition-events 
 
 The native plugin persists monitored geofences between application boots and device restarts.  When your app boots, you can fetch the currently monitored geofences from the native plugin and, for example, re-draw markers on your map.
 
-```
+```javascript
     bgGeo.getGeofences(function(geofences) {
         for (var n=0,len=geofences.length;n<len;n++) {
             var geofence = geofences[n];
