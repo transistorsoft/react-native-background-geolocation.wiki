@@ -36,8 +36,8 @@ The location-data schema POSTed to your server takes the following form:
     "location": {
         "coords": {
             "latitude":   [Float],
-            "longitude":  [Float]
-            "accuracy":   [Float]
+            "longitude":  [Float],
+            "accuracy":   [Float],
             "speed":      [Float],
             "heading":    [Float],
             "altitude":   [Float]
