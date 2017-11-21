@@ -3,7 +3,7 @@
 ```
 {
     "timestamp":     [Date],     // <-- Javascript Date instance
-    "event":         [String]    // <-- motionchange|geofence|heartbeat
+    "event":         [String],    // <-- motionchange|geofence|heartbeat
     "is_moving":     [Boolean],  // <-- The motion-state when location was recorded.
     "is_heartbeat"   [Boolean],  // <-- If this location was recorded during heartbeat-mode
     "uuid":          [String],   // <-- Universally unique identifier
