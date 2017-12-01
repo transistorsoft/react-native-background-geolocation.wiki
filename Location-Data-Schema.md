@@ -16,7 +16,7 @@
         "altitude":  [Float]
     },
     "activity": {               
-        "type": [still|on_foot|walking|running|in_vehicle|on_bicycle],
+        "type": [still|on_foot|walking|running|in_vehicle|on_bicycle|unknown],
         "confidence": [0-100%]
     },
     "battery": {
