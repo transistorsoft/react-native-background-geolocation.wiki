@@ -16,7 +16,7 @@
         "altitude":  [Float]
     },
     "activity": {               
-        "type": [still|on_foot|walking|running|in_vehicle|on_bicycle|unknown],
+        "type": [still|on_foot|walking|running|in_vehicle|on_bicycle],
         "confidence": [0-100%]
     },
     "battery": {
@@ -46,7 +46,7 @@ The location-data schema POSTed to your server takes the following form:
             "foo": "bar"
         },
         "activity": {
-            "type": [still|on_foot|walking|running|in_vehicle|on_bicycle],
+            "type": [still|on_foot|walking|running|in_vehicle|on_bicycle|unknown],
             "confidence": [0-100%]
         },
         "geofence": {  // <-- Present only if a geofence was triggered at this location
