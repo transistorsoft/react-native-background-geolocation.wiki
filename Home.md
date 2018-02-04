@@ -1,5 +1,3 @@
-react-native-background-geolocation wiki
-
 - ### [Philosophy of Operation](wiki/Philosophy-of-Operation)
 - ### [Debugging](wiki/Debugging)
   - [Error Codes](wiki/Error-Codes)
