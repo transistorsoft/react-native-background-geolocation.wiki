@@ -8,7 +8,7 @@ Where you execute `BackgroundGeolocation#configure`, add the following options:
 export default class App extends Component {
   componentDidMount() {
     
-    BackgroundGeolocation.configure({
+    BackgroundGeolocation.ready({
       enableHeadless: true,
       stopOnTerminate: false,  // <-- required for Headless JS
       .
