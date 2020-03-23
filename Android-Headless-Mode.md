@@ -54,13 +54,15 @@ let HeadlessTask = async (event) => {
 //
 let getCurrentPosition = () => {
   return new Promise((resolve) => {
-    BackgroundGeolocation.getCurrentPosition((location) => {
+    BackgroundGeolocation.getCurrentPosition(
+    {
+      samples: 1,
+      persist: false
+    },
+    (location) => {
       resolve(location);
     }, (error) => {
       resolve(error);
-    }, {
-      samples: 1,
-      persist: false
     });
   });
 };
