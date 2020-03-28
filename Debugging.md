@@ -1,6 +1,7 @@
 # Logging
 
-The BackgroundGeolocation SDK includes a verbose and configurable [Logging API](https://pub.dev/documentation/flutter_background_geolocation/latest/flt_background_geolocation/Logger-class.html)
+The BackgroundGeolocation SDK includes a verbose and configurable [Logger API](https://transistorsoft.github.io/react-native-background-geolocation/interfaces/_react_native_background_geolocation_.logger.html).
+
 ```
 <+37.33517518,-122.03255055> +/- 5.00m (speed 2.41 mps / course 184.57) @ 11/14/16, 9:04:59 AM GMT-05:00
 ╔═══════════════════════════════════════════════════════════
@@ -12,7 +13,7 @@ The BackgroundGeolocation SDK includes a verbose and configurable [Logging API](
 ✅ INSERT: ACF76983-145B-40CA-9555-3667AAEBFDB5
 
 ╔═══════════════════════════════════════════════════════════
-║ -[TSHttpService flush] 
+║ -[TSHttpService flush]
 ╚═══════════════════════════════════════════════════════════
 ✅ LOCKED: ACF76983-145B-40CA-9555-3667AAEBFDB5
 🔵-[TSHttpService doPost:] HTTP Response: 201
@@ -27,7 +28,7 @@ The BackgroundGeolocation SDK includes a verbose and configurable [Logging API](
 ```
 
 ## `logLevel`
-Use the config [`Config.logLevel`](https://pub.dev/documentation/flutter_background_geolocation/latest/flt_background_geolocation/Config/logLevel.html) to adjust the verbosity of the logging, from `0: NONE` to `5: VERBOSE`.  The default is `LOG_LEVEL_VERBOSE`.  **WARNING:** Do not publish an app with `LOG_LEVEL_VERBOSE`.
+Use the config [`Config.logLevel`](https://transistorsoft.github.io/react-native-background-geolocation/interfaces/_react_native_background_geolocation_.config.html#loglevel) to adjust the verbosity of the logging, from `0: NONE` to `5: VERBOSE`.  The default is `LOG_LEVEL_VERBOSE`.  **WARNING:** Do not publish an app with `LOG_LEVEL_VERBOSE`.
 
 | logLevel | Label |
 |---|---|
@@ -38,43 +39,49 @@ Use the config [`Config.logLevel`](https://pub.dev/documentation/flutter_backgro
 |`4`|`LOG_LEVEL_DEBUG`|
 |`5`|`LOG_LEVEL_VERBOSE`|
 
-```dart
-bg.BackgroundGeolocation.ready(bg.Config(
-  logLevel: bg.Config.LOG_LEVEL_VERBOSE,
-  debug: true  // <-- for debug sounds/notifications
-)).then((bg.State state) {
-  print("[ready] success $state");
+```javascript
+BackgroundGeolocation.ready({
+  logLevel: bgGeo.LOG_LEVEL_VERBOSE,
+  debug: true // <-- enable debug sounds/notifications
 });
 ```
 
-## `Config.logMaxDays`
-By default, the plugin stores **three days** worth of logs to its database.  You may configure [`logMaxDays`](https://pub.dev/documentation/flutter_background_geolocation/latest/flt_background_geolocation/Config/logMaxDays.html)) to store any number of days you wish.
+## `logMaxDays`
+By default, the plugin stores **three days** worth of logs to its database.  You may configure [`logMaxDays`](https://transistorsoft.github.io/react-native-background-geolocation/interfaces/_react_native_background_geolocation_.config.html#logmaxdays)) to store any number of days you wish.
 
 
 ## Fetching the logs
-Use the method [`Logger.getLog`](https://pub.dev/documentation/flutter_background_geolocation/latest/flt_background_geolocation/Logger/getLog.html) to retrieve the current contents of the log from the database as a single `String`.  **Warning:** The log can be very large, several megabytes.
+Use the method [`Logger.getLog`](https://transistorsoft.github.io/react-native-background-geolocation/interfaces/_react_native_background_geolocation_.logger.html#getlog) to retrieve the current contents of the log from the database as a single `String`.  **Warning:** The log can be very large, several megabytes.
 
-```dart
-bg.BackgroundGeolocation.getLog().then((String log) {
-  print(log);
+```Javascript
+BackgroundGeolocation.logger.getLog(function(log) {
+  console.log(log);
 });
 ```
 
-You may also use the method [`Logger.emailLog`](https://pub.dev/documentation/flutter_background_geolocation/latest/flt_background_geolocation/Logger/emailLog.html).  This will fetch the current log and send it using the device's default mail client, appending the log as an email-attachment.
+You may also use the method [`Logger.emailLog`](https://transistorsoft.github.io/react-native-background-geolocation/interfaces/_react_native_background_geolocation_.logger.html#emaillog).  This will fetch the current log and send it using the device's default mail client, appending the log as an email-attachment.
+
+```javascript
+BackgroundGeolocation.logger.emailLog('foo@bar.com').then((success) => {
+  console.log('[emailLog] SUCCESS');
+}).catch((error) => {
+  console.log('[emailLog] ERROR: ', error);
+});
+```
 
 ## iOS
 
 When testing at your work-station, you can observe the plugin logs in XCode:
-![](https://dl.dropbox.com/s/rg1vinbwrkys369/debuggin-xcode-log.png?dl=1)
+![](https://dl.dropboxusercontent.com/u/2319755/background-geolocation/images/Wiki/debuggin-xcode-log.png)
 
 ## Android
 
 #### ADB Logcat
 
-When testing the plugin at your work-station, you should always observe the Android logs via [`adb logcat`](https://developer.android.com/studio/command-line/logcat.html).  You can filter the log to receive only messages from the plugin by using the **TAG** `TSLocationManager:V` (`V` for verbose).  It's also helpful to use the `flutter:V` tag to capture `print` messages from your application code:
+When testing the plugin at your work-station, you should always observe the Android logs via [`adb logcat`](https://developer.android.com/studio/command-line/logcat.html).  You can filter the log to receive only messages from the plugin by using the **TAG** `TSLocationManager:V` (`V` for verbose).  It's also helpful to use `ReactNativeJS:V` so you can see `console.log` message from your React Native App.
 
 ```
-$ adb logcat *:S TSLocationManager:V flutter:V
+$ adb logcat *:S TSLocationManager:V ReactNativeJS:V ReactNative:V
 
 08:52:06.678 TSLocationManager: ╔═════════════════════════════════════════════
 08:52:06.678 TSLocationManager: ║ BackgroundGeolocation Service started
@@ -135,11 +142,11 @@ $ adb logcat *:S TSLocationManager:V flutter:V
 ## iOS
 
 iOS location can be simulated in the iOS Simulator.  In the **Simulator->Debug** menu:
-![](https://dl.dropbox.com/s/v9wc2l4o7e3snkp/debugging-ios-simulate-location.png?dl=1)
+![](https://dl.dropboxusercontent.com/s/55j5lobndionlui/debugging-select-mock-location-app.png?dl=1)
 
 ### Testing Geofences in iOS Simulator
 
-If you wish to do geofence testing in the iOS Simulator, The **SampleApp** contains [a handy JSON file](https://github.com/transistorsoft/flutter_background_geolocation/blob/master/example/lib/advanced/util/test.dart#L156-L182) of the the **City Drive** route which you can use to populate the plugin with geofences.  The [SampleApp](https://github.com/transistorsoft/flutter_background_geolocation/tree/master/example) has a debug screen which uses this JSON data to **Clear** & **Load** these geofences:
+If you wish to do geofence testing in the iOS Simulator, The **SampleApp** contains [a handy JSON file](https://github.com/transistorsoft/rn-background-geolocation-demo/blob/master/src/advanced/lib/SettingsService.ts#L649-L651) of the the **Freeway Drive** route which you can use to populate the plugin with geofences.  The [SampleApp](https://github.com/transistorsoft/rn-background-geolocation-demo) has a debug screen which uses this JSON data to **Clear** & **Load** these geofences:
 
 ![](https://dl.dropboxusercontent.com/s/qiizpapbeiwv9xu/debugging-geofence-test-data.png?dl=1)
 
@@ -164,6 +171,6 @@ The Activity Recognition System will sample the device's current activity as con
 - Activity received: still, confidence: 100
 ```
 
-- When the plugin receives on of the "moving" activities (e.g.: `"on_foot", "in_vehicle"`) location-updates will be initiated.
+- When the plugin receives on of the "moving" activities (e.g.: ```"on_foot", "in_vehicle"```) location-updates will be initiated.
 
-- You can easily simulate the `on_foot` state by shaking the device vigorously until the next `#activityRecognitionInterval` ticks over).  You'll hear the sound "doodly-doo" when location-updates are initiated.
+- You can easily simulate the ```on_foot``` state by shaking the device vigorously until the next ```#activityRecognitionInterval``` ticks over).  You'll hear the sound "doodly-doo" when location-updates are initiated.
