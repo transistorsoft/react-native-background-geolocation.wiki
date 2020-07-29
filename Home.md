@@ -1,7 +1,7 @@
 - ### [Philosophy of Operation](wiki/Philosophy-of-Operation)
 - ### [Location Data Schema](wiki/Location-Data-Schema)
 - ### [Geofence Features](wiki/Geofence-Features)
-- ### [Headless JS](wiki/Android-Headless-Mode)
+- ### [Android Headless Mode](wiki/Android-Headless-Mode)
 - ### [Android Custom Notification Layout](wiki/Android-Custom-Notification-Layout)
 - ### [Debugging](wiki/Debugging)
   - [Solving Android Gradle Conflicts](wiki/Solving-Android-Gradle-Conflicts)
