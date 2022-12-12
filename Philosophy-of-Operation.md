@@ -2,27 +2,27 @@ The core philosophy of Background Geolocation is to track a device's location in
 
 ## Two States:  Moving & Stationary
 ƒ∂
-The plugin has two states:  **moving** & **stationary**.  The plugin *automatically* toggles between these states by monitoring the native **MotionActivity** APIs.  These APIs are capable of detecting when the device is `still`, `on_foot`, `running`, `on_bicycle` and `in_vehicle`.  When the plugin detects the motion-activity of `still`, the plugin will enter the **stationary** state.  When any motion-type activity is detected (eg: `on_foot`), the plugin will enter the **moving** state, turn location-services on and begin recording a location each `distanceFilter` meters.
+The plugin has two states:  **moving** & **stationary**.  The plugin *automatically* toggles between these states by monitoring the native **MotionActivity** API as well as a geofence around the last known position.  The *MotionActivity* API is capable of detecting when the device is `still`, `on_foot`, `running`, `on_bicycle` and `in_vehicle`.  When the plugin detects the motion-activity of `still`, the plugin will enter the **stationary** state.  When any motion-type activity is detected (eg: `on_foot`), the plugin will enter the **moving** state, turn location-services on and begin recording a location each `distanceFilter` meters.  As a backup motion-detection mechanism, the plugin also monitors a geofence of radius **200 meters** around the last known position &mdash; when the device exits this 200 meter geofence, the device will enter the *moving* state.
 
 ### Manually Toggling Between States
 
 The plugin can manually be toggled between states by using the method `#changePace`.  This method accepts a `boolean`, where `true` will change state -> **moving** and `false` -> **stationary**.
 
 ```Javascript
-bgGeo.changePace(true, function() {
-  console.log('- plugin is now tracking');
+BackgroundGeolocation.changePace(true).then(() => {
+  console.log('[BackgroundGeolocation] is in the moving state');
 });
 .
 .
 .
-bgGeo.changePace(false, function() {
-  console.log('- plugin is in stationary state');
+await BackgroundGeolocation.changePace(false).then(() => {
+  console.log('[BackgroundGeolocation] is in the stationary state');
 });
 ```
 
 ### `stopTimeout`
 
-When the **MotionActivity** API first reports an activity of `still`, the plugin will engage its "stop-detection" system.  This system involves initiating a timer of `stopTimeout` minutes.  When this timer finally expires, the plugin will enter the **stationary** state.  If the **MotionActivity** API reports a moving-type activity *before* the timer times-out, the `stopTimeout` timer will be cancelled and stop-detection will be cease -- the plugin will remain in the **moving** state.
+When the **MotionActivity** API first reports an activity of `still` while in the *moving* state, the plugin will engage its "stop-detection" system.  This system involves initiating a timer of `stopTimeout` minutes.  When this timer finally expires, the plugin will enter the **stationary** state.  If the **MotionActivity** API reports a moving-type activity *before* the timer times-out, the `stopTimeout` timer will be cancelled and stop-detection will cease -- the plugin will remain in the **moving** state.
 
 ## iOS
 
