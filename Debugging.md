@@ -81,7 +81,7 @@ When testing at your work-station, you can observe the plugin logs in XCode:
 When testing the plugin at your work-station, you should always observe the Android logs via [`adb logcat`](https://developer.android.com/studio/command-line/logcat.html).  You can filter the log to receive only messages from the plugin by using the **TAG** `TSLocationManager:V` (`V` for verbose).  It's also helpful to use `ReactNativeJS:V` so you can see `console.log` message from your React Native App.
 
 ```
-$ adb logcat *:S TSLocationManager:V ReactNativeJS:V ReactNative:V
+$ adb logcat "*:S" TSLocationManager:V ReactNativeJS:V ReactNative:V
 
 08:52:06.678 TSLocationManager: ╔═════════════════════════════════════════════
 08:52:06.678 TSLocationManager: ║ BackgroundGeolocation Service started
