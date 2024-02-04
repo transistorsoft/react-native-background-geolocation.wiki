@@ -40,7 +40,7 @@ Only the `CMMotionActivityManager` API can determine the motion-activity of the 
 
 ### iOS "Stationary" State
 
-iOS is *far* more strict than Android for apps running in the background.  When an iOS app is in the background in the stationary state (ie: location-services **off**), iOS has has suspended the app.  There is no code running at all -- your app is **sleeping**.  While in this state, the plugin has created a "stationary geofence" of `stationaryRadius` meters around the last known position.  
+iOS is *far* more strict than Android for apps running in the background.  When an iOS app is in the background in the stationary state (ie: location-services **off**), iOS has suspended the app.  There is no code running at all -- your app is **sleeping**.  While in this state, the plugin has created a "stationary geofence" of `stationaryRadius` meters around the last known position.  
 
 ![](https://dl.dropboxusercontent.com/s/i5x69gbavdl7npj/screenshot-ios-stationaryRadius.PNG?dl=1)
 
