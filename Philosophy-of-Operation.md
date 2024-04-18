@@ -37,8 +37,8 @@ When the **MotionActivity** API first reports an activity of `still` while in th
 By default, the plugin requests __`Always`__ location (See API docs __[`Config.locationAuthorizationRequest`](https://transistorsoft.github.io/react-native-background-geolocation/interfaces/config.html#locationauthorizationrequest)__.
 
 While the plugin *can* work with `WhenInUse` authorization, there are **major** consequences to doing so:
-- With `WhenInUse` authorization, apps are **forbidden** from automatically triggering location-tracking while your app is in the background (as described above, the plugin cannot automatically transition from the *stationary -> moving* state in the background).
-- With `WhenInUse` authorization, your app must *manually* transition to the *moving* state while your app is in the *foreground* by calling `.changePace(true)`, like a "Jogging App" would do, where the user might click a __`[Start Workout]`__ button before putting the phone in their pocket.
+- With `WhenInUse` authorization, apps are **forbidden** from automatically triggering location-tracking while your app is in the background (as described above, the plugin cannot automatically transition from the *"stationary"* to *"moving"* state in the background).
+- With `WhenInUse` authorization, your app must *manually* transition to the *"moving"* state while your app is in the *foreground* by calling `.changePace(true)`, like a "Jogging App" would do, where the user might click a __`[Start Workout]`__ button before putting the phone in their pocket.
 - `Config.stopTimeout` will still apply:  once `stopTimeout` expires, your app will transition to the *stationary* state by turning location-services **off**.
 - Geofencing **requires** `Always` location authorization.  Geofences **cannot** operate with `WhenInUse` authorization.
 
