@@ -1,1 +1,1 @@
-<!-- Nothing to see here -->
+How to track location in every 10 minutes rather than seconds (Geofences+location) also want to disable notification sound.
