@@ -50,6 +50,7 @@ const BGHeadlessTask = async (event) => {
   switch (event.name) {
     case 'terminate':
       await doCustomWork();
+      break;
     case 'heartbeat':
       // Use await for async tasks
       const location = await getCurrentPosition({
