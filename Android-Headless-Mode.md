@@ -7,7 +7,7 @@ BackgroundGeolocation implements the React Native [Headless JS](https://facebook
 
 ### Step 1:  **`enableHeadless: true`**.
 
-Where you execute `BackgroundGeolocation#configure`, add the following options:
+Where you execute `BackgroundGeolocation.ready(config)`, add the following options:
 
 ```javascript
 export default class App extends Component {
@@ -24,7 +24,7 @@ export default class App extends Component {
     });
 ```
 
-### Step 2:  `BackgroundGeolocation#registerHeadlessTask`
+### Step 2:  `BackgroundGeolocation.registerHeadlessTask(task)`
 
 In your application's **`index.js`** file, register your Javascript *Headless Task*:
 
@@ -85,7 +85,7 @@ const doCustomWork = () => {
 ////
 // Register your HeadlessTask with BackgroundGeolocation plugin.
 //
-BackgroundGeolocation.registerHeadlessTask(HeadlessTask);
+BackgroundGeolocation.registerHeadlessTask(BGHeadlessTask);
 ```
 
 ### Testing
