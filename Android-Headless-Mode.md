@@ -62,10 +62,7 @@ const BGHeadlessTask = async (event) => {
       });
       console.log('[BackgroundGeolocation HeadlessTask] - getCurrentPosition:', location);
       break;
-  }
-  // !!! VERY IMPORTANT !!!  You MUST signal completion of your headless-task using the provided event.taskId:
-  // This will prevent your app consuming unnecessary resources in the background and being flagged for poor background behaviour.
-  BackgroundGeolocation.finishHeadlessTask(event.taskId);
+  }  
 }
 
 ////
