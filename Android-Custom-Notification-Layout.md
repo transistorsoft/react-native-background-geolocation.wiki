@@ -33,7 +33,7 @@ When BackgroundGeolocation renders your custom notification layout, it looks for
 | Layout element `android:id`   | Data source                                                  |
 |-------------------------------|--------------------------------------------------------------|
 | `applicationName`             | Your application name (`android:label` in `AndroidManifest.xml`) |
-| `notificationTitle`           | `app.notification.title` (defaults to your application name) |
+| `notificationTitle`           | `app.notification.title` (defaults to `"Background Geolocation"`; set `title: ''` to show your application name instead) |
 | `notificationText`            | `app.notification.text`                                      |
 | `notificationSmallIcon`       | `app.notification.smallIcon` (defaults to your app icon)     |
 | `notificationLargeIcon`       | `app.notification.largeIcon` (filled only when you set `largeIcon`) |
@@ -129,7 +129,7 @@ BackgroundGeolocation.onNotificationAction((buttonId) => {
 >
 > `npm ls @transistorsoft/background-geolocation-types` shows the version you have.
 
-While your app is terminated, `onNotificationAction` can't run. With `app.enableHeadless: true`, button clicks go to your [headless task](Android-Headless-Mode) instead, as an event named `notificationaction` whose `params` is the button's `android:id`:
+While your app is terminated, `onNotificationAction` can't run. With `app.stopOnTerminate: false` and `app.enableHeadless: true`, button clicks go to your [headless task](Android-Headless-Mode) instead, as an event named `notificationaction` whose `params` is the button's `android:id`:
 
 📂 **`index.js`**
 
@@ -148,7 +148,7 @@ BackgroundGeolocation.registerHeadlessTask(BGHeadlessTask);
 ```
 
 > [!NOTE]
-> In TypeScript, the type of `event.name` doesn't include `'notificationaction'`, so `case 'notificationaction':` fails to type-check. Compare it as a string instead: `if ((event.name as string) === 'notificationaction') { … }`.
+> In TypeScript, `event.params` is declared as `Record<string, any>`, but for `notificationaction` it is the button's `android:id` string. Cast it: `const buttonId = event.params as unknown as string;`. With `@transistorsoft/background-geolocation-types` 5.3.3 or earlier, `case 'notificationaction':` also fails to type-check. Update the types package as described in the known issue above.
 
 #### Sample Layout
 
@@ -265,7 +265,7 @@ If your layout declares custom `<TextView />` elements, add `app.notification.st
 
 #### Troubleshooting
 
-With `logger.logLevel` set to `Verbose`, the SDK logs a message to logcat (`$ adb logcat -s TSLocationManager`) when it can't find part of your layout:
+When it can't resolve part of your notification configuration, the SDK logs a warning or error to logcat (`$ adb logcat -s TSLocationManager`). These appear when `logger.logLevel` is `Warning` or higher; at the default, `Off`, nothing is logged:
 
 | Message | Cause |
 |---|---|
@@ -273,9 +273,10 @@ With `logger.logLevel` set to `Verbose`, the SDK logs a message to logcat (`$ ad
 | `Failed to find TextView resource: <id>` | A key in `app.notification.strings` doesn't match an `android:id` in your layout. |
 | `Failed to find Button resource in notification_layout for notification-action: <id>` | An entry in `app.notification.actions` doesn't match an `android:id` in your layout. |
 | `Failed to find ImageView id: notificationLargeIcon in notification layout` | You set `app.notification.largeIcon`, but your layout has no `notificationLargeIcon` element. |
+| `Failed to decode app.notification.largeIcon (vector/xml requires Drawable): <name>` | No bitmap resource matches `app.notification.largeIcon`, or it names a vector/XML drawable. |
 | `Failed to resolve app.notification.smallIcon: <name>` | No drawable or mipmap resource matches `app.notification.smallIcon`. The SDK uses your app icon instead. |
 
-> ⚠️ **If your release build sets `shrinkResources true`**, Android's resource shrinker can't see a layout that is referenced only by name from JavaScript, and may remove it. The same applies to an icon that only `smallIcon` or `largeIcon` names. Keep them with a `tools:keep` rule, for example in `android/app/src/main/res/raw/keep.xml`:
+> ⚠️ **If your release build sets `shrinkResources true`**, Android's resource shrinker can't see a layout that is referenced only by name from JavaScript, and may remove it. The same applies to an icon that only `smallIcon` or `largeIcon` names. Keep them with a `tools:keep` rule in a file with a name of your own, for example `android/app/src/main/res/raw/my_notification_keep.xml`. Don't name it `keep.xml`: the SDK ships its own `res/raw/keep.xml`, and an app file with the same name replaces it.
 >
 > ```xml
 > <?xml version="1.0" encoding="utf-8"?>
