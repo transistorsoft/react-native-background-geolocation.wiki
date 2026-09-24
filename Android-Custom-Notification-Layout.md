@@ -1,63 +1,82 @@
-The BackgroundGeolocation Android SDK runs as a foreground-service, which requires a persistent notification.  If the default notification doesn't suit your needs (eg: you want to add custom buttons), you can design your own notification layout:
+On Android, the SDK runs a foreground service while it tracks location, and Android requires every foreground service to show a notification. If the default notification doesn't suit your needs (for example, you want to add your own buttons), you can design your own notification layout:
 
-![](https://dl.dropbox.com/s/whcb6q1gxxdk9t1/android-foreground-notification-transistor.png?dl=1)
+![A custom foreground-service notification with buttons](https://dl.dropbox.com/s/whcb6q1gxxdk9t1/android-foreground-notification-transistor.png?dl=1)
+
+> [!TIP]
+> For more information, see the API docs:
+> - [AppConfig.notification](https://docs.transistorsoft.com/react-native/AppConfig/#notification)
+> - [NotificationConfig.layout](https://docs.transistorsoft.com/react-native/NotificationConfig/#layout)
+> - [NotificationConfig.strings](https://docs.transistorsoft.com/react-native/NotificationConfig/#strings)
+> - [NotificationConfig.actions](https://docs.transistorsoft.com/react-native/NotificationConfig/#actions)
+> - [BackgroundGeolocation.onNotificationAction](https://docs.transistorsoft.com/react-native/BackgroundGeolocation/#onnotificationaction)
 
 ### Step 1 &mdash; Create a custom layout file:
 
-Open your application in Android Studio.  Select *File->New->XML->Layout XML file*:
+Open your project's `android` folder in Android Studio. Select *File->New->XML->Layout XML File*:
 
-![](https://dl.dropbox.com/s/hjjivthl7lsfoq4/android-create-custom-layout-step1.png?dl=1)
+![Android Studio: File > New > XML > Layout XML File](https://dl.dropbox.com/s/hjjivthl7lsfoq4/android-create-custom-layout-step1.png?dl=1)
 
-Enter any *layout name*.  Your file will be created in the folder `app/res/layouts`:
+Enter a *layout name*. Android resource names may contain only lowercase letters, digits and underscores (for example, `my_notification_layout`). Android Studio creates your file in the folder `android/app/src/main/res/layout/`:
 
-![](https://dl.dropbox.com/s/wap8mf2g2kqnecx/android-create-custom-layout-step2.png?dl=1)
+![Android Studio: entering the layout name](https://dl.dropbox.com/s/wap8mf2g2kqnecx/android-create-custom-layout-step2.png?dl=1)
 
 ### Step 2 &mdash; Edit your layout:
 
-Even if you have no experience with Android Layouts, it doesn't take much to figure out the basics.  You'll mostly be adding `<TextView />`, `<ImageView />` and `<Button />` elements.  The key thing to be aware of is the `android:id` of these elements and how these are referenced from `BackgroundGeolocation.notification` configuration:  your `android:id` **must** be prefixed with the word `notification` (eg: `notificationText`).  There is one exception: `applicationName`, which the plugin will automatically render your Android application name.
+Even if you have no experience with Android layouts, the basics are easy to pick up. You'll mostly be adding `<TextView />`, `<ImageView />` and `<Button />` elements. Android renders notification layouts with `RemoteViews`, which supports only a fixed set of views. Stick to layouts such as `<LinearLayout />`, `<FrameLayout />` and `<RelativeLayout />`, and elements such as `<TextView />`, `<ImageView />` and `<Button />`. Android can't display a notification layout that contains any other kind of view.
+
+The key thing to understand is the `android:id` of these elements. The SDK finds each element by its `android:id` and fills it from your `app.notification` configuration.
 
 #### Layout Special Elements
 
-When BackgroundGeolocation renders your custom notification layout, it will be querying for the following elements addressed by their `android:id`.  When found, their content will be updated from the corresponding "Data-source":
+When BackgroundGeolocation renders your custom notification layout, it looks for the following `android:id`s. When it finds one, it fills that element from the corresponding data source:
 
-| Layout element `android:id`   | Data-source                             |
-|-------------------------------|-----------------------------------------|
-| `applicationName`             | *Application name* from `AndroidManifest` |
-| `notificationTitle`           | `notification.title`                    |
-| `notificationText`            | `notification.text`                     | 
-| `notificationSmallIcon`       | `notification.smallIcon`                |
-| `notificationLargeIcon`       | `notification.largeIcon`                |
+| Layout element `android:id`   | Data source                                                  |
+|-------------------------------|--------------------------------------------------------------|
+| `applicationName`             | Your application name (`android:label` in `AndroidManifest.xml`) |
+| `notificationTitle`           | `app.notification.title` (defaults to your application name) |
+| `notificationText`            | `app.notification.text`                                      |
+| `notificationSmallIcon`       | `app.notification.smallIcon` (defaults to your app icon)     |
+| `notificationLargeIcon`       | `app.notification.largeIcon` (filled only when you set `largeIcon`) |
 
-```typescript
+You choose the `android:id` of every other element. The SDK finds your own elements by the ids you list in `app.notification.strings` and `app.notification.actions` (see below).
+
+Set `app.notification.layout` to the name of your layout file, without the `.xml` extension:
+
+```javascript
 BackgroundGeolocation.ready({
-  notification: {
-    layout: "my_notification_layout",  // <-- custom layout xml file
-    title: "The Notification Title", 
-    text: "The Notification Text",     
-    smallIcon: "mipmap/my_small_icon", // <-- defaults to app icon
-    largeIcon: "mipmap/my_large_icon"
+  app: {
+    notification: {
+      layout: 'my_notification_layout',  // <-- res/layout/my_notification_layout.xml
+      title: 'The Notification Title',
+      text: 'The Notification Text',
+      smallIcon: 'mipmap/my_small_icon', // <-- defaults to app icon
+      largeIcon: 'mipmap/my_large_icon'
+    }
+  }
 });
 ```
 
 #### Custom `<TextView />` Elements
 
-You can declare your own custom `<TextView />` elements and render data into them using the `notification.strings` parameter.
+You can declare your own custom `<TextView />` elements and render text into them with the `app.notification.strings` parameter.
 
 ```xml
 <TextView
-    android:id="@+id/myCustomElement"  // <-- myCustomElement
+    android:id="@+id/myCustomElement"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:text="notificationTitle" />
+    android:text="myCustomElement" />
 ```
 
-You can provide data to your custom elements using the `notification.strings` configuration parameter:
+Each key in `app.notification.strings` is the `android:id` of a `<TextView />`, and its value is the text to render:
 
-```typescript
+```javascript
 BackgroundGeolocation.ready({
-  notification: {
-    strings: {
-      myCustomElement: "My Custom Element Text"
+  app: {
+    notification: {
+      strings: {
+        myCustomElement: 'My Custom Element Text'  // <-- android:id="@+id/myCustomElement"
+      }
     }
   }
 });
@@ -65,32 +84,35 @@ BackgroundGeolocation.ready({
 
 #### Custom `<Button />` Elements:
 
-You can declare your own custom `<Button />` elements and register click-listeners upon them using the `notification.actions` parameter:
+You can declare your own custom `<Button />` elements and register click-listeners on them with the `app.notification.actions` parameter:
+
 ```xml
 <Button
-    android:id="@+id/notificationButtonFoo" // <-- notificationButtonFoo
+    android:id="@+id/notificationButtonFoo"
     style="@style/Widget.AppCompat.Button.Small"
     android:layout_width="60dp"
     android:layout_height="40dp"
     android:text="Foo" />
 ```
 
-Register listeners for your button using `notification.actions`:
+List the `android:id` of each button in `app.notification.actions`, then listen for clicks with `BackgroundGeolocation.onNotificationAction`:
 
-```typescript
+```javascript
 BackgroundGeolocation.ready({
-  notification: {
-    actions: [  // <-- register button listeners
-      'notificationButtonFoo',
-      'notificationButtonBar'
-    ]
+  app: {
+    notification: {
+      actions: [  // <-- register button listeners
+        'notificationButtonFoo',
+        'notificationButtonBar'
+      ]
+    }
   }
 });
 
 // Listen to custom button clicks:
 BackgroundGeolocation.onNotificationAction((buttonId) => {
   console.log('[onNotificationAction] - ', buttonId);
-  switch(buttonId) {
+  switch (buttonId) {
     case 'notificationButtonFoo':
       break;
     case 'notificationButtonBar':
@@ -99,9 +121,38 @@ BackgroundGeolocation.onNotificationAction((buttonId) => {
 });
 ```
 
+> ⚠️ **Known issue in React Native SDK 5.x:** with `@transistorsoft/background-geolocation-types` 5.3.3 or earlier installed, `onNotificationAction` throws `BackgroundGeolocation#on must be provided a {String} event as 1st argument.` and registers no listener. The fix is in that types package, version 5.3.4. Every 5.x release of the SDK accepts it, so updating it fixes any 5.x install without upgrading the SDK:
+>
+> ```bash
+> npm update @transistorsoft/background-geolocation-types
+> ```
+>
+> `npm ls @transistorsoft/background-geolocation-types` shows the version you have.
+
+While your app is terminated, `onNotificationAction` can't run. With `app.enableHeadless: true`, button clicks go to your [headless task](Android-Headless-Mode) instead, as an event named `notificationaction` whose `params` is the button's `android:id`:
+
+📂 **`index.js`**
+
+```javascript
+import BackgroundGeolocation from 'react-native-background-geolocation';
+
+const BGHeadlessTask = async (event) => {
+  switch (event.name) {
+    case 'notificationaction':
+      console.log('[BGHeadlessTask] notification button clicked:', event.params);
+      break;
+  }
+};
+
+BackgroundGeolocation.registerHeadlessTask(BGHeadlessTask);
+```
+
+> [!NOTE]
+> In TypeScript, the type of `event.name` doesn't include `'notificationaction'`, so `case 'notificationaction':` fails to type-check. Compare it as a string instead: `if ((event.name as string) === 'notificationaction') { … }`.
+
 #### Sample Layout
 
-As a starting-point for your custom layout, copy the following content into your new file:
+As a starting point for your custom layout, copy the following content into your new file:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -110,7 +161,6 @@ As a starting-point for your custom layout, copy the following content into your
     android:layout_width="match_parent"
     android:layout_height="135dp"
     android:gravity="start"
-    android:adjustViewBounds="true"
     android:orientation="vertical"
     android:padding="15dp">
 
@@ -167,7 +217,7 @@ As a starting-point for your custom layout, copy the following content into your
             style="@style/Widget.AppCompat.Button.Small"
             android:layout_width="60dp"
             android:layout_height="40dp"
-            android:text="FooA" />
+            android:text="Foo" />
 
         <Button
             android:id="@+id/notificationButtonBar"
@@ -178,30 +228,29 @@ As a starting-point for your custom layout, copy the following content into your
     </LinearLayout>
 </LinearLayout>
 ```
-![](https://dl.dropbox.com/s/k2l0oaqk86axfgu/android-custom-layout-elements.png?dl=1)
+![The sample layout, with each element labelled by its android:id](https://dl.dropbox.com/s/k2l0oaqk86axfgu/android-custom-layout-elements.png?dl=1)
 
 ### Step 3 &mdash; Using your custom layout:
 
-```typescript
+```javascript
 BackgroundGeolocation.ready({
-  notification: {
-    title: 'The title',
-    text: 'The text',
-    layout: 'notification_layout',
-    actions: [
-      'notificationButtonFoo',  // <-- register button click-listeners
-      'notificationButtonBar'
-    ],
-    strings: {
-      'myCustomTextBox1': 'custom TextBox element'
+  app: {
+    notification: {
+      title: 'The title',
+      text: 'The text',
+      layout: 'my_notification_layout',
+      actions: [
+        'notificationButtonFoo',  // <-- register button click-listeners
+        'notificationButtonBar'
+      ]
     }
   }
 });
 
-// Listen to custom notification button clicks (notification.actions)
+// Listen to custom notification button clicks (app.notification.actions)
 BackgroundGeolocation.onNotificationAction((buttonId) => {
   console.log('[onNotificationAction] - ', buttonId);
-  switch(buttonId) {
+  switch (buttonId) {
     case 'notificationButtonFoo':
       // Handle button click on [Foo]
       break;
@@ -211,3 +260,25 @@ BackgroundGeolocation.onNotificationAction((buttonId) => {
   }
 });
 ```
+
+If your layout declares custom `<TextView />` elements, add `app.notification.strings` for them as shown above. If `onNotificationAction` throws, update `@transistorsoft/background-geolocation-types` (see the known issue above).
+
+#### Troubleshooting
+
+With `logger.logLevel` set to `Verbose`, the SDK logs a message to logcat (`$ adb logcat -s TSLocationManager`) when it can't find part of your layout:
+
+| Message | Cause |
+|---|---|
+| `Could not find custom notification layout '<layout>' in app/src/main/res/layout` | No layout file matches `app.notification.layout`. The SDK shows its default notification instead. |
+| `Failed to find TextView resource: <id>` | A key in `app.notification.strings` doesn't match an `android:id` in your layout. |
+| `Failed to find Button resource in notification_layout for notification-action: <id>` | An entry in `app.notification.actions` doesn't match an `android:id` in your layout. |
+| `Failed to find ImageView id: notificationLargeIcon in notification layout` | You set `app.notification.largeIcon`, but your layout has no `notificationLargeIcon` element. |
+| `Failed to resolve app.notification.smallIcon: <name>` | No drawable or mipmap resource matches `app.notification.smallIcon`. The SDK uses your app icon instead. |
+
+> ⚠️ **If your release build sets `shrinkResources true`**, Android's resource shrinker can't see a layout that is referenced only by name from JavaScript, and may remove it. The same applies to an icon that only `smallIcon` or `largeIcon` names. Keep them with a `tools:keep` rule, for example in `android/app/src/main/res/raw/keep.xml`:
+>
+> ```xml
+> <?xml version="1.0" encoding="utf-8"?>
+> <resources xmlns:tools="http://schemas.android.com/tools"
+>     tools:keep="@layout/my_notification_layout,@mipmap/my_small_icon,@mipmap/my_large_icon" />
+> ```
